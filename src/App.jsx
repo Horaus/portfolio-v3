@@ -134,6 +134,7 @@ const AnimatedRoutes = () => {
           {withLang('/team/horaus-minh').map((path) => <Route key={path} path={path} element={<TeamLeadHorausMinh />} />)}
           {withLang('/team/horaus-minh/cv/marketing').map((path) => <Route key={path} path={path} element={<CVMarketing />} />)}
           {withLang('/team/horaus-minh/cv/ai-automation').map((path) => <Route key={path} path={path} element={<CVMarketing variant="ai-automation" />} />)}
+          {withLang('/team/horaus-minh/cv/rd-ai-automation').map((path) => <Route key={path} path={path} element={<CVMarketing variant="rd-ai-automation" />} />)}
           {withLang('/content-strategy').map((path) => <Route key={path} path={path} element={<ContentStrategy />} />)}
           {withLang('/strategy-planning').map((path) => <Route key={path} path={path} element={<StrategyPlanning />} />)}
           {withLang('/organic-paid-growth').map((path) => <Route key={path} path={path} element={<OrganicPaidGrowth />} />)}

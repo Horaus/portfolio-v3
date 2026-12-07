@@ -114,6 +114,25 @@
     return items.map((item) => `<li>${escapeHtml(item)}</li>`).join("");
   }
 
+  function renderTimeline(items) {
+    return `
+      <div class="note-box timeline-box">
+        <ul class="timeline-list">
+          ${items
+            .map(
+              (item) => `
+                <li class="timeline-row">
+                  <span class="timeline-period">${escapeHtml(item.period)}</span>
+                  <span class="timeline-role">${escapeHtml(item.role)}</span>
+                </li>
+              `
+            )
+            .join("")}
+        </ul>
+      </div>
+    `;
+  }
+
   function renderPage(page, index) {
     const isContinuation = Boolean(page.continuation);
     const continuationLeftStack = isContinuation && Boolean(page.stackOnLeft);
@@ -188,6 +207,14 @@
                   ? `<section class="section">
                       <h2 class="section-title">${escapeHtml(page.stackLabel)}</h2>
                       ${renderStack(page.stack)}
+                    </section>`
+                  : ""
+              }
+              ${
+                continuationLeftStack && page.timeline
+                  ? `<section class="section">
+                      <h2 class="section-title">${escapeHtml(page.timelineLabel)}</h2>
+                      ${renderTimeline(page.timeline)}
                     </section>`
                   : ""
               }

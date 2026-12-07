@@ -137,6 +137,12 @@ const Team = () => {
                           >
                             {t('team.aiCv')}
                           </Link>
+                          <Link
+                            to={withLangPath(lang, '/team/horaus-minh/cv/rd-ai-automation')}
+                            className="px-4 py-2 rounded-custom border border-black bg-black text-white text-xs font-bold uppercase tracking-[0.14em] hover:bg-accent hover:border-accent transition-colors"
+                          >
+                            {t('team.rdAiCv')}
+                          </Link>
                         </div>
                       </div>
                     )}

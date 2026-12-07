@@ -10,13 +10,23 @@ const CVMarketing = ({ variant = 'marketing' }) => {
   const iframeRef = useRef(null);
 
   const backTo = withLangPath(lang, '/team/horaus-minh');
-  const cacheBust = '20261118-2';
-  const isAutomation = variant === 'ai-automation';
-  const cvSrc = isAutomation
-    ? `/cv-edit/cv-ai-automation-${lang}.html?v=${cacheBust}`
-    : lang === 'en'
-      ? `/cv-edit/cv-preview-en.html?v=${cacheBust}`
-      : `/cv-edit/cv-preview-vi.html?v=${cacheBust}`;
+  const cacheBust = '20261207-1';
+  const variantConfig = {
+    'rd-ai-automation': {
+      label: 'R&D AI & Automation',
+      src: `/cv-edit/cv-rd-ai-automation-${lang}.html?v=${cacheBust}`,
+    },
+    'ai-automation': {
+      label: 'AI & Automation',
+      src: `/cv-edit/cv-ai-automation-${lang}.html?v=${cacheBust}`,
+    },
+    marketing: {
+      label: 'Marketing',
+      src: `/cv-edit/cv-preview-${lang === 'en' ? 'en' : 'vi'}.html?v=${cacheBust}`,
+    },
+  };
+  const currentVariant = variantConfig[variant] || variantConfig.marketing;
+  const cvSrc = currentVariant.src;
 
   const handleIframeLoad = () => {
     const frame = iframeRef.current;
@@ -41,11 +51,11 @@ const CVMarketing = ({ variant = 'marketing' }) => {
         >
           {lang === 'vi' ? 'Về hồ sơ' : t('cv.back')}
         </Link>
-        <span className="text-xs text-black/50">{isAutomation ? 'AI & Automation' : 'Marketing'} · A4</span>
+        <span className="text-xs text-black/50">{currentVariant.label} · A4</span>
       </div>
       <iframe
         ref={iframeRef}
-        title={`Horaus Minh - ${isAutomation ? 'AI & Automation' : 'Marketing'} CV`}
+        title={`Horaus Minh - ${currentVariant.label} CV`}
         src={cvSrc}
         onLoad={handleIframeLoad}
         className="w-full flex-1 min-h-0 border-0"
