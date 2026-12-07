@@ -147,7 +147,7 @@
           ${
             isContinuation
               ? ""
-              : `<div class="hero">
+              : `<div class="hero${data.photoVariant ? ` hero--${escapeHtml(data.photoVariant)}` : ""}">
                   <aside class="photo-slot ${data.photoSrc ? "has-image" : ""}">
                     ${
                       data.photoSrc

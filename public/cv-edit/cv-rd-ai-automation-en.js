@@ -1,6 +1,7 @@
 window.CV_DATA = {
   "documentLabel": "R&D AI & Automation | EN",
-  "photoSrc": "/cv-edit/assets/horaus-minh-lead.jpg",
+  "photoSrc": "/cv-edit/assets/horaus-minh-rd.jpg",
+  "photoVariant": "compact",
   "photoPlaceholder": "Portrait",
   "contactLabel": "Contact",
   "name": "Horaus Minh",
@@ -16,9 +17,9 @@ window.CV_DATA = {
       "value": "+84 886 268 015"
     },
     {
-      "label": "Instagram",
-      "value": "@pre.v.horaus",
-      "href": "https://www.instagram.com/pre.v.horaus/"
+      "label": "LinkedIn",
+      "value": "linkedin.com/in/horaus-minh",
+      "href": "https://www.linkedin.com/in/horaus-minh/"
     },
     {
       "label": "Portfolio",

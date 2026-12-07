@@ -10,7 +10,7 @@ const CVMarketing = ({ variant = 'marketing' }) => {
   const iframeRef = useRef(null);
 
   const backTo = withLangPath(lang, '/team/horaus-minh');
-  const cacheBust = '20261207-1';
+  const cacheBust = '20261207-2';
   const variantConfig = {
     'rd-ai-automation': {
       label: 'R&D AI & Automation',
